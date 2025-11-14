@@ -8,6 +8,7 @@ class PageScaffold extends StatelessWidget {
   final bool showBackButton;
   final VoidCallback? onBack;
   final String? backgroundImage;
+  final Color? backgroundColor;
   final Color overlayColor;
 
   const PageScaffold({
@@ -16,6 +17,7 @@ class PageScaffold extends StatelessWidget {
     this.showBackButton = true,
     this.onBack,
     this.backgroundImage = 'lib/assets/images/main_bg.jpg',
+    this.backgroundColor,
     this.overlayColor = const Color.fromRGBO(0, 0, 0, 0.3),
   });
 
@@ -26,7 +28,9 @@ class PageScaffold extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // Background image
-          if (backgroundImage != null)
+          if (backgroundColor != null)
+            Container(color: backgroundColor)
+          else if (backgroundImage != null)
             Image.asset(
               backgroundImage!,
               fit: BoxFit.cover,

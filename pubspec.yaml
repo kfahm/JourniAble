@@ -20,3 +20,7 @@ flutter:
   assets:
     - lib/assets/images/
 
+  fonts:
+    - family: KumarOne
+      fonts:
+        - asset: lib/assets/fonts/KumarOne-Regular.ttf
