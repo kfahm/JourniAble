@@ -1,76 +1,95 @@
 import 'package:flutter/material.dart';
+import '../widgets/page_scaffold.dart';
 import '../widgets/hover_button.dart';
-import '../widgets/back_button_image.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return PageScaffold(
+      onBack: () => Navigator.pop(context),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final double imageHeight = constraints.maxHeight * 0.28;
+          final double buttonHeight = constraints.maxHeight * 0.08;
+          final double buttonWidth = constraints.maxWidth * 0.28;
 
-    return Scaffold(
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset('lib/assets/images/main_bg.jpg', fit: BoxFit.cover),
-          Container(color: Colors.black.withOpacity(0.3)),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: constraints.maxHeight * 0.10),
+
+              const Text(
+                "Login as...",
+                style: TextStyle(
+                  fontSize: 32,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  shadows: [
+                    Shadow(
+                      blurRadius: 8,
+                      color: Colors.black54,
+                      offset: Offset(2, 2),
+                    )
+                  ],
+                ),
+              ),
+
+              SizedBox(height: constraints.maxHeight * 0.06),
+
+              Row(
                 children: [
-                  Align(
-                    alignment: Alignment.topLeft,
-                    child: BackButtonImage(onTap: () => Navigator.pop(context)),
-                  ),
-                  const Spacer(flex: 2),
-                  const Text(
-                    'Login as...',
-                    style: TextStyle(
-                      fontSize: 32,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const Spacer(flex: 2),
-                  Row(
+                  const Spacer(),
+
+                  /// STUDENT COLUMN
+                  Column(
                     children: [
-                      const Spacer(),
-                      Column(
-                        children: [
-                          Image.asset('lib/assets/images/student.png', height: 200),
-                          const SizedBox(height: 12),
-                          HoverButton(
-                            label: 'Student Login',
-                            color: const Color(0xFF449EAE),
-                            height: 60,
-                            onTap: () => Navigator.pushNamed(context, '/student'),
-                          ),
-                        ],
+                      Image.asset(
+                        'lib/assets/images/student.png',
+                        height: imageHeight,
+                        fit: BoxFit.contain,
                       ),
-                      const Spacer(),
-                      Column(
-                        children: [
-                          Image.asset('lib/assets/images/teacher.png', height: 200),
-                          const SizedBox(height: 12),
-                          HoverButton(
-                            label: 'Teacher Login',
-                            color: const Color(0xFF449EAE),
-                            height: 60,
-                            onTap: () => Navigator.pushNamed(context, '/teacher'),
-                          ),
-                        ],
+                      const SizedBox(height: 12),
+                      HoverButton(
+                        label: "Student Login",
+                        color: const Color(0xFF449EAE),
+                        width: buttonWidth,
+                        height: buttonHeight,
+                        onTap: () => Navigator.pushNamed(context, '/student'),
                       ),
-                      const Spacer(),
                     ],
                   ),
-                  const Spacer(flex: 3),
+
+                  const Spacer(),
+
+                  /// TEACHER COLUMN
+                  Column(
+                    children: [
+                      Image.asset(
+                        'lib/assets/images/teacher.png',
+                        height: imageHeight,
+                        fit: BoxFit.contain,
+                      ),
+                      const SizedBox(height: 12),
+                      HoverButton(
+                        label: "Teacher Login",
+                        color: const Color(0xFF449EAE),
+                        width: buttonWidth,
+                        height: buttonHeight,
+                        onTap: () => Navigator.pushNamed(context, '/teacher'),
+                      ),
+                    ],
+                  ),
+
+                  const Spacer(),
                 ],
               ),
-            ),
-          ),
-        ],
+
+              SizedBox(height: constraints.maxHeight * 0.15),
+            ],
+          );
+        },
       ),
     );
   }

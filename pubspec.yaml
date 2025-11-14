@@ -18,9 +18,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - lib/assets/images/main_bg.jpg
-    - lib/assets/images/JourniAble_maintext.png
-    - lib/assets/images/backbutton.png
-    - lib/assets/images/student.png
-    - lib/assets/images/teacher.png
+    - lib/assets/images/
 

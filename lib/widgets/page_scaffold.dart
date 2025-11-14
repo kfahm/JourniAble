@@ -37,8 +37,8 @@ class PageScaffold extends StatelessWidget {
 
           // Page content area
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+            // child: Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
               child: Stack(
                 children: [
                   // Optional back button
@@ -58,7 +58,7 @@ class PageScaffold extends StatelessWidget {
                 ],
               ),
             ),
-          ),
+          // ),
         ],
       ),
     );
