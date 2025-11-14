@@ -5,10 +5,12 @@ import '../widgets/page_scaffold.dart';
 
 class StudentLandingPage extends StatelessWidget {
   const StudentLandingPage({super.key});
+  static const backgroundImage = 'lib/assets/images/plain_bg.png';
 
   @override
   Widget build(BuildContext context) {
     return PageScaffold(
+      backgroundImage: backgroundImage,
       onBack: () => Navigator.pop(context),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -97,6 +99,7 @@ class StudentLandingPage extends StatelessWidget {
                               Text(
                                 "Module $i",
                                 style: TextStyle(
+                                  fontFamily: 'KumarOne',
                                   fontSize: moduleTitleSize,
                                   fontWeight: FontWeight.w900,
                                   color: const Color(0xFFB6E6FF),
