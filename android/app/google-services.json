@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "179993118884",
+    "project_id": "journiable-v1",
+    "storage_bucket": "journiable-v1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:179993118884:android:8f59bc5c961abdeab63e31",
+        "android_client_info": {
+          "package_name": "com.example.journiable_v2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCS3TBix4U-8kOes2hGjKowkXbsL_u7aAA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
