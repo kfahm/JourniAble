@@ -10,6 +10,7 @@ class PageScaffold extends StatelessWidget {
   final String? backgroundImage;
   final Color? backgroundColor;
   final Color overlayColor;
+  final Widget? topLeftWidget;
 
   const PageScaffold({
     super.key,
@@ -19,6 +20,7 @@ class PageScaffold extends StatelessWidget {
     this.backgroundImage = 'lib/assets/images/main_bg.jpg',
     this.backgroundColor,
     this.overlayColor = const Color.fromRGBO(0, 0, 0, 0.3),
+    this.topLeftWidget,
   });
 
   @override
@@ -45,14 +47,31 @@ class PageScaffold extends StatelessWidget {
             //   padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
               child: Stack(
                 children: [
-                  // Optional back button
-                  if (showBackButton)
+                  
+                  // Top-left action (Back / Logout / Custom)
+                  if (topLeftWidget != null)
+                    Row(
+                      children: [
+                        const SizedBox(width: 16),
+                        Column(
+                          children: [
+                            const SizedBox(height: 20),
+                            Align(
+                              alignment: Alignment.topLeft,
+                              child: topLeftWidget!,
+                            ),
+                          ],
+                        )
+                      ]
+                    )
+                  else if (showBackButton)
                     Align(
                       alignment: Alignment.topLeft,
                       child: BackButtonImage(
                         onTap: onBack ?? () => Navigator.pop(context),
                       ),
                     ),
+
 
                   // Main child content
                   Align(

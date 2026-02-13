@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/hover_button.dart';
 import '../widgets/page_scaffold.dart';
+import '../widgets/logout_button_image.dart';
 
 class TeacherLandingPage extends StatelessWidget {
   const TeacherLandingPage({super.key});
@@ -8,7 +9,8 @@ class TeacherLandingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageScaffold(
-      onBack: () => Navigator.pop(context),
+      showBackButton: false, 
+      topLeftWidget: const LogoutButtonImage(),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final double buttonWidth = constraints.maxWidth * 0.4;
@@ -17,9 +19,9 @@ class TeacherLandingPage extends StatelessWidget {
           return Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SizedBox(height: 50), // space below back button
+              const SizedBox(height: 50),
 
-              // Title / Status box
+              // Status box
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 decoration: BoxDecoration(
@@ -58,6 +60,7 @@ class TeacherLandingPage extends StatelessWidget {
                 height: buttonHeight,
                 onTap: () {},
               ),
+
               SizedBox(height: constraints.maxHeight * 0.03),
 
               HoverButton(
@@ -67,6 +70,7 @@ class TeacherLandingPage extends StatelessWidget {
                 color: const Color(0xFF449EAE),
                 onTap: () {},
               ),
+
               SizedBox(height: constraints.maxHeight * 0.03),
 
               HoverButton(
@@ -75,6 +79,7 @@ class TeacherLandingPage extends StatelessWidget {
                 height: buttonHeight,
                 onTap: () {},
               ),
+
               SizedBox(height: constraints.maxHeight * 0.03),
 
               HoverButton(
