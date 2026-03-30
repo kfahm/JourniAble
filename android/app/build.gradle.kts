@@ -11,7 +11,7 @@ plugins {
 android {
     namespace = "com.example.journiable_v2"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "27.2.12479018"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -27,7 +27,7 @@ android {
         applicationId = "com.example.journiable_v2"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdkVersion = 23
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -40,8 +40,26 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    androidResources {
+    // Read unityStreamingAssets from gradle.properties
+    val unityStreamingAssetsList = (project.findProperty("unityStreamingAssets") as? String)
+              ?.split(",")
+              ?.map { it.trim() }
+              ?: emptyList()
+
+    noCompress += listOf(
+      ".unity3d", ".ress", ".resource", ".obb", ".bundle", ".unityexp"
+    ) + unityStreamingAssetsList
+
+    ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+  }
 }
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    implementation (project(':unityLibrary'))
 }

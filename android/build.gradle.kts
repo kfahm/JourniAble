@@ -2,6 +2,9 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        flatdir {
+            dirs(file("${project(":unityLibrary").projectDir}/libs"))
+        }
     }
 }
 
