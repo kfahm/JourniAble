@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import '../widgets/logout_button_image.dart';
 import '../widgets/page_scaffold.dart';
 
 class StudentLandingPage extends StatelessWidget {
@@ -11,7 +12,8 @@ class StudentLandingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return PageScaffold(
       backgroundImage: backgroundImage,
-      onBack: () => Navigator.pop(context),
+      showBackButton: false,
+      topLeftWidget: const LogoutButtonImage(),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final double moduleSize = min(constraints.maxWidth, constraints.maxHeight) * 0.5;
