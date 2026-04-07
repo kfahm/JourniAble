@@ -29,7 +29,7 @@ class PageScaffold extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background image
+          // Background image or color
           if (backgroundColor != null)
             Container(color: backgroundColor)
           else if (backgroundImage != null)
@@ -43,45 +43,32 @@ class PageScaffold extends StatelessWidget {
 
           // Page content area
           SafeArea(
-            // child: Padding(
-            //   padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
-              child: Stack(
-                children: [
-                  
-                  // Top-left action (Back / Logout / Custom)
-                  if (topLeftWidget != null)
-                    Row(
-                      children: [
-                        const SizedBox(width: 16),
-                        Column(
-                          children: [
-                            const SizedBox(height: 20),
-                            Align(
-                              alignment: Alignment.topLeft,
-                              child: topLeftWidget!,
-                            ),
-                          ],
-                        )
-                      ]
-                    )
-                  else if (showBackButton)
-                    Align(
-                      alignment: Alignment.topLeft,
-                      child: BackButtonImage(
-                        onTap: onBack ?? () => Navigator.pop(context),
-                      ),
+            child: Stack(
+              children: [
+                // Main child content FIRST
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: child,
+                ),
+
+                // Top-left action rendered LAST so it stays clickable
+                if (topLeftWidget != null)
+                  Positioned(
+                    top: 20,
+                    left: 16,
+                    child: topLeftWidget!,
+                  )
+                else if (showBackButton)
+                  Positioned(
+                    top: 20,
+                    left: 16,
+                    child: BackButtonImage(
+                      onTap: onBack ?? () => Navigator.pop(context),
                     ),
-
-
-                  // Main child content
-                  Align(
-                    alignment: Alignment.topCenter,
-                    child: child,
                   ),
-                ],
-              ),
+              ],
             ),
-          // ),
+          ),
         ],
       ),
     );

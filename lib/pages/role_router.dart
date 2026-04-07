@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../services/user_service.dart';
 import 'student_landing_page.dart';
-import 'teacher_landing_page.dart';
+import 'teacher_landing_page_v2.dart';
 
 class RoleRouter extends StatelessWidget {
   const RoleRouter({super.key});
@@ -48,10 +48,10 @@ class RoleRouter extends StatelessWidget {
 
         switch (role) {
           case 'teacher':
-            return const TeacherLandingPage();
+            return const TeacherLandingPageV2();
 
           case 'developer':
-            return const TeacherLandingPage();
+            return const TeacherLandingPageV2();
 
           default:
             return const StudentLandingPage();

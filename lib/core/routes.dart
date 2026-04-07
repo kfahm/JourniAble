@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../pages/main_page.dart';
 import '../pages/login_page.dart';
 import '../pages/login_form_page.dart';
-import '../pages/teacher_landing_page.dart';
+// import '../pages/teacher_landing_page.dart';
+import '../pages/teacher_landing_page_v2.dart';
 import '../pages/student_landing_page.dart';
 import '../pages/role_router.dart';
 
@@ -29,7 +30,7 @@ Route<dynamic> generateRoute(RouteSettings settings) {
 
 
     case '/teacher':
-      return MaterialPageRoute(builder: (_) => const TeacherLandingPage());
+      return MaterialPageRoute(builder: (_) => const TeacherLandingPageV2());
 
     case '/student':
       return MaterialPageRoute(builder: (_) => const StudentLandingPage());
