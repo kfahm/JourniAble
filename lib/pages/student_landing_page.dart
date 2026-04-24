@@ -3,10 +3,31 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../widgets/logout_button_image.dart';
 import '../widgets/page_scaffold.dart';
+import 'unity_page.dart';
 
 class StudentLandingPage extends StatelessWidget {
   const StudentLandingPage({super.key});
   static const backgroundImage = 'lib/assets/images/plain_bg.png';
+
+  void _handleModuleTap(BuildContext context, int moduleNumber) {
+    if (moduleNumber == 1) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const UnityPage(
+            moduleName: 'Module 1',
+          ),
+        ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Module $moduleNumber is not available yet.'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +37,10 @@ class StudentLandingPage extends StatelessWidget {
       topLeftWidget: const LogoutButtonImage(),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final double moduleSize = min(constraints.maxWidth, constraints.maxHeight) * 0.5;
-          final double moduleTitleSize = min(constraints.maxWidth, constraints.maxHeight) * 0.05;
+          final double moduleSize =
+              min(constraints.maxWidth, constraints.maxHeight) * 0.5;
+          final double moduleTitleSize =
+              min(constraints.maxWidth, constraints.maxHeight) * 0.05;
           final double iconSize = constraints.maxWidth * 0.08;
 
           return Stack(
@@ -76,7 +99,7 @@ class StudentLandingPage extends StatelessWidget {
                   },
                   child: Image.asset(
                     'lib/assets/images/profile_icon.png',
-                    width: iconSize * 1,
+                    width: iconSize,
                   ),
                 ),
               ),
@@ -119,9 +142,7 @@ class StudentLandingPage extends StatelessWidget {
 
                               /// Module Image
                               GestureDetector(
-                                onTap: () {
-                                  // TODO: Navigate into Module i
-                                },
+                                onTap: () => _handleModuleTap(context, i),
                                 child: Container(
                                   width: moduleSize,
                                   height: moduleSize,

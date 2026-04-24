@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'core/routes.dart';
 import 'core/theme.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-// import 'package:flutter_unity_widget/flutter_unity_widget.dart';
+import 'widgets/unity_preloader.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +24,17 @@ class MyApp extends StatelessWidget {
       theme: JourniAbleTheme.lightTheme,
       initialRoute: '/',
       onGenerateRoute: generateRoute,
+      
+      /// This wraps the entire app UI and injects a hidden Unity widget
+      /// so Unity starts loading as soon as the app launches.
+      builder: (context, child) {
+        return Stack(
+          children: [
+            if (child != null) child,
+            const UnityPreloader(),
+          ],
+        );
+      },
     );
   }
 }

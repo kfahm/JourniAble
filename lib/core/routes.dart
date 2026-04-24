@@ -7,6 +7,7 @@ import '../pages/login_form_page.dart';
 import '../pages/teacher_landing_page_v2.dart';
 import '../pages/student_landing_page.dart';
 import '../pages/role_router.dart';
+import '../pages/unity_page.dart';
 
 Route<dynamic> generateRoute(RouteSettings settings) {
   switch (settings.name) {
@@ -17,9 +18,9 @@ Route<dynamic> generateRoute(RouteSettings settings) {
       return MaterialPageRoute(builder: (_) => const LoginPage());
 
     case '/loginForm':
-      // Optional: role hint passed from LoginPage
       final args = settings.arguments;
-      final roleHint = (args is Map && args['role'] is String) ? args['role'] as String : null;
+      final roleHint =
+          (args is Map && args['role'] is String) ? args['role'] as String : null;
 
       return MaterialPageRoute(
         builder: (_) => LoginFormPage(roleHint: roleHint),
@@ -28,12 +29,21 @@ Route<dynamic> generateRoute(RouteSettings settings) {
     case '/role':
       return MaterialPageRoute(builder: (_) => const RoleRouter());
 
-
     case '/teacher':
       return MaterialPageRoute(builder: (_) => const TeacherLandingPageV2());
 
     case '/student':
       return MaterialPageRoute(builder: (_) => const StudentLandingPage());
+
+    case '/unity':
+      final args = settings.arguments;
+      final moduleName = (args is Map && args['moduleName'] is String)
+          ? args['moduleName'] as String
+          : 'Module 1';
+
+      return MaterialPageRoute(
+        builder: (_) => UnityPage(moduleName: moduleName),
+      );
 
     default:
       return MaterialPageRoute(
