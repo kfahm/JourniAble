@@ -1,4 +1,5 @@
 📘 JourniAble
+
 JourniAble is an AR-based learning platform designed to help students with special educational needs (SPED) develop essential commuting skills through immersive, gamified simulations.
 The system allows students to safely practice real-world scenarios (e.g., navigating transport systems) within a controlled classroom environment, reducing reliance on caregivers and improving confidence before real-world exposure.
 ---
